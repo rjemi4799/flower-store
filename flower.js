@@ -125,7 +125,6 @@ style.textContent = `
 document.head.appendChild(style);
 
 const header = document.querySelector('header');
-const home = document.querySelector('.home');
 const toast = document.createElement('div');
 toast.className = 'store-toast';
 toast.setAttribute('role', 'status');
@@ -151,9 +150,6 @@ function handleScroll() {
     const scrolled = window.scrollY > 24;
     header?.classList.toggle('is-scrolled', scrolled);
     backToTop.classList.toggle('is-visible', window.scrollY > 600);
-    if (home && !prefersReducedMotion.matches) {
-        home.style.backgroundPosition = `center ${window.scrollY * 0.12}px`;
-    }
 }
 window.addEventListener('scroll', handleScroll, { passive: true });
 handleScroll();
